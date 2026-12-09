@@ -1,0 +1,35 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+
+\title{Explication du projet Algorithmics pour le mois de décembre 2026}
+\author{Youssef Karouma, Abdellah Hayane}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Job-shop scheduling et graphe disjonctif}
+\subsection{Problème}
+
+Ordonnancer N jobs sur m machines en minimisant le makespan. Chaque job est composé d'un ordre d'opérations qui doivent etre effectuées dans un ordre précis, et chaque opération se fait sur une machine précise. Des opérations différentes de jobs différents peuvent bien partager avoir une meme machine, mais pas la partager simultanéiment.
+
+\subsection{Algorithmique}
+
+Modéliser une solution du problème comme un DAG (directed acyclic graph). 
+
+Exemple :\\
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{dag_jssp.png}
+    \caption{Exemple d'un DAG (directed acyclic graph) représentant un job-shop scheduling problem}
+    \label{fig:two_scenarios}
+\end{figure}
+
+Coder des algos de recherche de plus court chemin, heuristiques/méthaheuristiques (recherche locale, recherche tabou...) (en employant les tables de hachage pour la mémoire)
+
+\subsection{ML}
+Entrainer un GNN sur ce graphe disjonctif, par apprentissage par renforcement (PPO), pour apprendre une règle de dispatching (approche L2D, Zhang et al 2020). Comparer le GNN apprix à des régles de dispatching classiques en ordonnancement, comme la SPT (smallest processing times), et les algos/heuristiques implémentés dans la 1ère partie.
+
+\end{document}
